@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e0f7de">
+  <title>色をタッチしよう！</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <div class="stage">
+      <canvas id="game" width="1200" height="720"
+        aria-label="色をタッチしよう！ ゲーム画面"></canvas>
+      <button id="action" type="button" hidden></button>
+    </div>
+
+    <div class="toolbar">
+      <button id="reset" type="button" hidden>マーカーを再登録</button>
+      <button id="switch-camera" type="button" hidden>カメラ切替</button>
+      <button id="stop" type="button" hidden>カメラを停止</button>
+      <a id="save" hidden>この写真を保存</a>
+    </div>
+
+    <p id="status" role="status" aria-live="polite">カメラを起動しています…</p>
+    <video id="video" autoplay muted playsinline aria-hidden="true"></video>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

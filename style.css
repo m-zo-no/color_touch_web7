@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light;
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+  color: #395443;
+  background: #e0f7de;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+/* ゲーム画面を元の1200×720の比率で、表示領域いっぱいに広げる */
+main {
+  width: min(100vw, calc(100vh * 5 / 3));
+  width: min(100vw, calc(100dvh * 5 / 3));
+  margin: 0;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+/* ゲーム内のボタンに重ねる透明なタップ領域 */
+#action {
+  position: absolute;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#action:focus-visible {
+  outline: 3px solid #22854a;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+/* 画面下の操作バーと案内文を表示しない */
+.toolbar,
+#status {
+  display: none !important;
+}
+
+/* カメラ映像はCanvasに描くため、video要素自体は見せない */
+#video {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
